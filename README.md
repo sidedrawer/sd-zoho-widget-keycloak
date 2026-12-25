@@ -34,7 +34,7 @@ Before using this integration, ensure you have:
 #### 1. Deploy to GitHub Pages
 
 Deploy this fork to its own GitHub Pages path — e.g.
-`https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html` — distinct from the original
+`https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html` — distinct from the original
 Auth0 widget's URL, so the two can be deployed and tested side by side.
 
 #### 2. Configure the Keycloak Client
@@ -44,7 +44,7 @@ In the target Keycloak realm's admin console (**Clients** → **Create client**)
 1. **Client authentication**: OFF (this makes it a public client — no client secret, required
    for a browser-only PKCE flow)
 2. **Standard flow**: ON; **Direct access grants**: OFF; **Service accounts roles**: OFF
-3. **Valid redirect URIs**: `https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html*`
+3. **Valid redirect URIs**: `https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html*`
    — the **trailing `*` matters**: the widget appends `?client_id=...` to its own redirect URI
    whenever it falls back to a default client id, and Keycloak matches the full URI *including*
    the query string. A bare URI with no wildcard will reject that with `invalid_redirect_uri`.
@@ -69,7 +69,7 @@ expect — see `keycloak/README.md` in this repo for a worked local example.
 4. Set the URL with your credentials:
 
 ```
-https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&keycloak_url=https://YOUR_KEYCLOAK_HOST&realm=YOUR_REALM&redirect_uri=https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html
+https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&keycloak_url=https://YOUR_KEYCLOAK_HOST&realm=YOUR_REALM&redirect_uri=https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html
 ```
 
 **Replace:**
@@ -183,13 +183,13 @@ The widget uses URL parameters to configure OAuth credentials for each Zoho CRM 
 
 **Explicit realm:**
 ```
-https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&keycloak_url=https://YOUR_KEYCLOAK_HOST&realm=YOUR_REALM&redirect_uri=https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html
+https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&keycloak_url=https://YOUR_KEYCLOAK_HOST&realm=YOUR_REALM&redirect_uri=https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html
 ```
 
 **Named preset** (once you've added your own to `KC_PRESETS` in `app/widget.html` — see
 Configure the Keycloak Client above):
 ```
-https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&preset=production&redirect_uri=https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html
+https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&preset=production&redirect_uri=https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html
 ```
 
 ### Keycloak OIDC Endpoints
@@ -234,7 +234,7 @@ not from anything this widget sends.
 **Solution**: 
 1. Keycloak matches the redirect URI **including the query string** — the widget appends
    `?client_id=...` whenever it falls back to a default client id, so a registered URI needs a
-   trailing `*` to match that: e.g. `https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html*`
+   trailing `*` to match that: e.g. `https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html*`
 2. Ensure no trailing slashes or extra parameters that the registered URI doesn't also cover
 
 ### Popup Blocked
@@ -361,7 +361,7 @@ After extensive testing and iteration, here's what works:
 **✅ GitHub Pages Deployment with URL Parameters**
 
 ```
-https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&keycloak_url=https://YOUR_KEYCLOAK_HOST&realm=YOUR_REALM&redirect_uri=https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html
+https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&keycloak_url=https://YOUR_KEYCLOAK_HOST&realm=YOUR_REALM&redirect_uri=https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html
 ```
 
 ### What We Learned
@@ -435,3 +435,11 @@ the exact current behavior.
 
 Copyright (c) 2025. All rights reserved.
 
+## Allowed Keycloak servers
+
+For security the widget only talks to the Keycloak servers it knows about:
+`https://keycloak.sidedrawer.com` and `https://admin-kc-sbx.sidedrawersbx.com`
+(plus `https://localhost:8443` when the widget itself runs on localhost). Any realm on those
+servers works. A `keycloak_url` pointing anywhere else is refused. To add a server, update
+`TRUSTED_KEYCLOAK_ORIGINS` in `app/widget.js` and `connect-src` in the Content-Security-Policy
+in `app/widget.html`.

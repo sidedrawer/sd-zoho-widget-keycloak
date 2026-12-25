@@ -980,7 +980,7 @@ class TenantCreationWizardWithCredentials {
     }
     wizardContainer.style.display = 'block';
 
-    wizardContainer.innerHTML = `
+    wizardContainer.innerHTML = html`
       <div class="tenant-wizard">
         <div class="wizard-header">
           <h1>${this.getDictionaryValue('tenantsetup_formtitle') || 'Create Your Business Account'}</h1>
@@ -992,7 +992,7 @@ class TenantCreationWizardWithCredentials {
             <div class="wizard-step-circle">${this.state.currentStep > 0 ? '✓' : '1'}</div>
             <div class="wizard-step-label">${this.getDictionaryValue('tenantsetupname_steptitle') || 'Business Info'}</div>
           </div>
-          ${!this.state.skipPayment ? `
+          ${!this.state.skipPayment ? html`
           <div class="wizard-step ${this.state.currentStep === 1 ? 'active' : this.state.currentStep > 1 ? 'completed' : ''}">
             <div class="wizard-step-circle">${this.state.currentStep > 1 ? '✓' : '2'}</div>
             <div class="wizard-step-label">${this.getDictionaryValue('tenantsetuppayment_steptitle') || 'Payment'}</div>
@@ -1001,7 +1001,7 @@ class TenantCreationWizardWithCredentials {
             <div class="wizard-step-circle">${this.state.currentStep > 2 ? '✓' : '3'}</div>
             <div class="wizard-step-label">${this.getDictionaryValue('tenantsignupsummary_steptitle') || 'Summary'}</div>
           </div>
-          ` : `
+          ` : html`
           <div class="wizard-step ${this.state.currentStep === 1 ? 'active' : this.state.currentStep > 1 ? 'completed' : ''}">
             <div class="wizard-step-circle">${this.state.currentStep > 1 ? '✓' : '2'}</div>
             <div class="wizard-step-label">${this.getDictionaryValue('tenantsignupsummary_steptitle') || 'Summary'}</div>
@@ -1014,7 +1014,7 @@ class TenantCreationWizardWithCredentials {
         </div>
 
         <div class="wizard-footer">
-          ${this.state.currentStep > 0 ? `<button class="btn" onclick="tenantWizardWithCredentials.previousStep()">${this.getDictionaryValue('globalparams_back') || 'Back'}</button>` : '<div></div>'}
+          ${this.state.currentStep > 0 ? html`<button class="btn" data-action="tenantWizardWithCredentials.previousStep">${this.getDictionaryValue('globalparams_back') || 'Back'}</button>` : html`<div></div>`}
           <button class="btn btn-success" ${this.state.loading ? 'disabled' : ''} id="wizard-next-button">
             ${(this.state.skipPayment && this.state.currentStep === 1) || (!this.state.skipPayment && this.state.currentStep === 2)
               ? (this.getDictionaryValue('tenantsetuppayment_primarybutton') || 'Create Account')
@@ -1049,8 +1049,8 @@ class TenantCreationWizardWithCredentials {
   renderStep1() {
     const dict = this.state.dictionary || {};
     
-    return `
-      ${this.state.validationError ? `<div class="validation-error">${this.state.validationError}</div>` : ''}
+    return html`
+      ${this.state.validationError ? html`<div class="validation-error">${rich(this.state.validationError)}</div>` : ''}
       
       <div class="wizard-form-group">
         <label class="wizard-form-label">${dict.tenantsetupname_tenantname || 'Business Name'}</label>
@@ -1086,11 +1086,11 @@ class TenantCreationWizardWithCredentials {
           ${this.buildRegionSelectOptions().map(({ value: rid, region }) => {
             const sel = String(this.state.region || '').trim() === rid ? 'selected' : '';
             const label = this.getRegionOptionLabel(region);
-            return `
+            return html`
             <option value="${rid}" ${sel}>
               ${label}
             </option>`;
-          }).join('')}
+          })}
         </select>
         <div class="wizard-form-error" id="region-error"></div>
       </div>
@@ -1113,38 +1113,38 @@ class TenantCreationWizardWithCredentials {
   renderStep3() {
     const dict = this.state.dictionary || {};
     
-    return `
-      ${this.state.validationError ? `<div class="validation-error">${this.state.validationError}</div>` : ''}
+    return html`
+      ${this.state.validationError ? html`<div class="validation-error">${rich(this.state.validationError)}</div>` : ''}
       
-      ${this.state.paymentMethods.length > 0 ? `
+      ${this.state.paymentMethods.length > 0 ? html`
         <div class="mb-24">
           <label class="wizard-form-label">${dict.paymentdetails_selectpaymentmethod || 'Select Payment Method'}</label>
-          ${this.state.paymentMethods.map(pm => `
+          ${this.state.paymentMethods.map(pm => html`
             <div 
               class="price-card payment-method-card ${this.state.selectedPaymentMethod?.id === pm.id ? 'selected' : ''}"
-              onclick="tenantWizardWithCredentials.selectPaymentMethod('${pm.id}')"
+              data-action="tenantWizardWithCredentials.selectPaymentMethod" data-arg="${pm.id}"
             >
               <div class="payment-method-info">
                 <div>
                   <strong>${pm.card?.brand || (dict.paymentdetails_card || 'Card')} •••• ${pm.card?.last4 || ''}</strong>
                   <div class="payment-method-details">${this.formatCardExpiryLine(dict, pm.card)}</div>
                 </div>
-                ${this.state.selectedPaymentMethod?.id === pm.id ? '<span>✓</span>' : ''}
+                ${this.state.selectedPaymentMethod?.id === pm.id ? html`<span>✓</span>` : ''}
               </div>
             </div>
-          `).join('')}
+          `)}
         </div>
       ` : ''}
 
       <div class="mb-24">
         <label class="wizard-form-label">${dict.paymentdetails_addnewcard || 'Add New Payment Method'}</label>
         
-        ${this.state.stripePublicKey ? `
+        ${this.state.stripePublicKey ? html`
           <div class="stripe-card-element-container">
             <div id="card-element"></div>
             <div id="card-element-error" class="stripe-error"></div>
           </div>
-        ` : `
+        ` : html`
           <div class="validation-error">
             ${dict.paymentdetails_stripenotconfigured || 'Stripe is not configured. Please contact support.'}
           </div>
@@ -1163,12 +1163,12 @@ class TenantCreationWizardWithCredentials {
 
         <div class="billing-address-section">
           <label class="wizard-form-label">${dict.paymentdetails_addnewcardbillingaddress || 'Billing Address'}</label>
-          <button class="btn btn-full-width" onclick="tenantWizardWithCredentials.showBillingAddressDialog()">
+          <button class="btn btn-full-width" data-action="tenantWizardWithCredentials.showBillingAddressDialog">
             ${this.state.billingAddress 
               ? (dict.paymentdetails_updatebillingaddress || 'Update Billing Address')
               : (dict.paymentdetails_addbillingaddress || 'Add Billing Address')}
           </button>
-          ${this.state.billingAddress ? `
+          ${this.state.billingAddress ? html`
             <div class="billing-address-display">
               ${this.state.billingAddress.line1}<br>
               ${this.state.billingAddress.city}, ${this.state.billingAddress.state} ${this.state.billingAddress.postalCode}<br>
@@ -1184,7 +1184,7 @@ class TenantCreationWizardWithCredentials {
     const dict = this.state.dictionary || {};
     
     if (!this.state.selectedPrice) {
-      return `<div class="validation-error">No subscription plan selected. Please go back and select a plan.</div>`;
+      return html`<div class="validation-error">No subscription plan selected. Please go back and select a plan.</div>`;
     }
     
     const dictPrice = this.getDictionaryPrice(this.state.selectedPrice.id);
@@ -1213,29 +1213,29 @@ class TenantCreationWizardWithCredentials {
           statusIcon = '✗';
           statusClass = 'error';
         }
-        return `
+        return html`
           <div class="process-step ${statusClass}">
             <span class="process-step-icon">${statusIcon}</span>
             <span class="process-step-label">${this.getProcessStepLabel(step.key)}</span>
           </div>
         `;
-      }).join('');
+      });
       
-      return `
+      return html`
         <div class="tenant-creation-form-price-selected-resume">
           <div class="process-progress">
             <h3>Creating your account...</h3>
             <div class="process-steps">
               ${processStepsHtml}
             </div>
-            ${this.state.validationError ? `<div class="validation-error mt-20">${this.state.validationError}</div>` : ''}
+            ${this.state.validationError ? html`<div class="validation-error mt-20">${rich(this.state.validationError)}</div>` : ''}
           </div>
         </div>
       `;
     }
     
     // Show payment method info if payment step was skipped
-    const paymentMethodInfo = this.state.skipPayment && this.state.selectedPaymentMethod ? `
+    const paymentMethodInfo = this.state.skipPayment && this.state.selectedPaymentMethod ? html`
       <div class="mb-24">
         <h4>${dict.paymentdetails_selectpaymentmethod || 'Payment Method'}</h4>
         <div class="payment-method-display">
@@ -1245,20 +1245,20 @@ class TenantCreationWizardWithCredentials {
       </div>
     ` : '';
     
-    return `
-      ${this.state.validationError ? `<div class="validation-error">${this.state.validationError}</div>` : ''}
+    return html`
+      ${this.state.validationError ? html`<div class="validation-error">${rich(this.state.validationError)}</div>` : ''}
       ${paymentMethodInfo}
       <div class="tenant-creation-form-price-selected-resume">
         <div class="tenant-creation-form-price-selected-resume-title">
           <h2>${dictPrice?.name || this.state.selectedPrice.id}</h2>
-          ${this.state.fixedStripePriceId ? `
+          ${this.state.fixedStripePriceId ? html`
             <div class="tenant-creation-form-price-selected-chip">
               <p>${dict.tenantsignupsummary_fixedpricelabel || 'Pre-selected plan'}</p>
             </div>
           ` : ''}
         </div>
         <p class="tenant-creation-form-price-selected-price">
-          ${listPricePerUnit ? `<span class="tenant-creation-form-price-selected-list-price">${currencySymbol}${listPricePerUnit.toFixed(2)}</span>` : ''}
+          ${listPricePerUnit ? html`<span class="tenant-creation-form-price-selected-list-price">${currencySymbol}${listPricePerUnit.toFixed(2)}</span>` : ''}
           <span>${currencySymbol}${pricePerUnit.toFixed(2)}</span>
           <span class="tenant-creation-form-price-selected-price">${currencyLabel}</span>
           <span class="tenant-creation-form-price-selected-description">/${isYearly ? 'user/year' : 'user/month'}</span>
@@ -1470,7 +1470,7 @@ class TenantCreationWizardWithCredentials {
         headers['Authorization'] = `Bearer ${this.state.accessToken}`;
       }
 
-      const response = await fetch(`${tenantApi}tenant/branding/brand-code/${this.state.tenantDomain}`, { headers });
+      const response = await fetch(`${tenantApi}tenant/branding/brand-code/${encodeURIComponent(this.state.tenantDomain)}`, { headers });
 
       if (response.ok) {
         const brand = await response.json();
@@ -1637,15 +1637,15 @@ class TenantCreationWizardWithCredentials {
     const dict = this.state.dictionary || {};
     const currentAddress = this.state.billingAddress || {};
 
-    const modalHtml = `
+    const modalHtml = html`
       <div class="modal-overlay" id="billing-address-modal-overlay">
         <div class="modal-dialog modal-dialog-large">
           <div class="modal-header">
             <h3 class="modal-title">${dict.paymentdetails_addnewcardbillingaddress || 'Billing Address'}</h3>
-            <button class="modal-close" onclick="tenantWizardWithCredentials.closeBillingAddressModal()">×</button>
+            <button class="modal-close" data-action="tenantWizardWithCredentials.closeBillingAddressModal">×</button>
           </div>
           <div class="modal-body">
-            <form class="billing-address-form" id="billing-address-form" onsubmit="event.preventDefault(); tenantWizardWithCredentials.saveBillingAddress();">
+            <form class="billing-address-form" id="billing-address-form" data-action="tenantWizardWithCredentials.saveBillingAddress">
               <div class="wizard-form-group">
                 <label class="wizard-form-label">Street Address</label>
                 <input type="text" class="wizard-form-input" id="billing-line1" placeholder="${dict.paymentdetails_billingaddressline1 || 'Street address'}" value="${currentAddress.line1 || ''}" required />
@@ -1666,15 +1666,15 @@ class TenantCreationWizardWithCredentials {
                 <label class="wizard-form-label">Country</label>
                 <select class="wizard-form-input country-select" id="billing-country" required>
                   <option value="">${dict.paymentdetails_billingaddresscountry || 'Select Country'}</option>
-                  ${this.getCountryOptions().map(country => `
+                  ${this.getCountryOptions().map(country => html`
                     <option value="${country.code}" ${currentAddress.country === country.code ? 'selected' : ''}>
                       ${country.code} ${country.name}
                     </option>
-                  `).join('')}
+                  `)}
                 </select>
               </div>
               <div class="wizard-footer modal-footer-spaced">
-                <button type="button" class="btn" onclick="tenantWizardWithCredentials.closeBillingAddressModal()">${dict.globalparams_cancel || 'Cancel'}</button>
+                <button type="button" class="btn" data-action="tenantWizardWithCredentials.closeBillingAddressModal">${dict.globalparams_cancel || 'Cancel'}</button>
                 <button type="submit" class="btn btn-success">${dict.globalparams_save || 'Save'}</button>
               </div>
             </form>
@@ -1724,7 +1724,7 @@ class TenantCreationWizardWithCredentials {
       if (billingAddressSection) {
         const addressDisplay = billingAddressSection.querySelector('.billing-address-display');
         if (addressDisplay) {
-          addressDisplay.innerHTML = `
+          addressDisplay.innerHTML = html`
             ${this.state.billingAddress.line1}<br>
             ${this.state.billingAddress.city}, ${this.state.billingAddress.state} ${this.state.billingAddress.postalCode}<br>
             ${this.state.billingAddress.country}
@@ -1732,7 +1732,7 @@ class TenantCreationWizardWithCredentials {
         } else {
           const displayDiv = document.createElement('div');
           displayDiv.className = 'billing-address-display';
-          displayDiv.innerHTML = `
+          displayDiv.innerHTML = html`
             ${this.state.billingAddress.line1}<br>
             ${this.state.billingAddress.city}, ${this.state.billingAddress.state} ${this.state.billingAddress.postalCode}<br>
             ${this.state.billingAddress.country}
@@ -1929,7 +1929,7 @@ class TenantCreationWizardWithCredentials {
 
   showSuccess() {
     const wizardContainer = document.getElementById('tenant-wizard');
-    wizardContainer.innerHTML = `
+    wizardContainer.innerHTML = html`
       <div class="tenant-wizard">
         <div class="success-animation">
           <div class="success-icon">✓</div>
@@ -1938,10 +1938,10 @@ class TenantCreationWizardWithCredentials {
             Your SideDrawer account has been created.
           </p>
           <div class="success-actions">
-            <button type="button" class="btn btn-success mt-24" onclick="location.reload()">
+            <button type="button" class="btn btn-success mt-24" data-action="page.reload">
               Continue
             </button>
-            <button type="button" class="btn btn-console-secondary mt-10" onclick="void window.openSideDrawerConsoleSso()">
+            <button type="button" class="btn btn-console-secondary mt-10" data-action="page.openConsole">
               Continue tenant configuration in Console
             </button>
           </div>

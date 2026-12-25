@@ -11,7 +11,7 @@ is no client secret, since it's a public PKCE client, same as the original Auth0
 
 **Deploy this fork to its own GitHub Pages path**, distinct from the original Auth0 widget:
 ```
-https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html
+https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html
 ```
 
 ### Step 1: Create a Keycloak Client (2 minutes)
@@ -22,7 +22,7 @@ https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html
 4. Set the **Valid redirect URI** — with a trailing `*`, since the widget appends
    `?client_id=...` to its own redirect URI:
    ```
-   https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html*
+   https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html*
    ```
 5. Set **Web origins** to `https://sidedrawer.github.io` (origin only, no path/slash)
 6. Under **Advanced**, set **Proof Key for Code Exchange Code Challenge Method** to `S256`
@@ -36,7 +36,7 @@ https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html
 4. Paste this URL (replace with your credentials):
 
 ```
-https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&keycloak_url=https://YOUR_KEYCLOAK_HOST&realm=YOUR_REALM&redirect_uri=https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html
+https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&keycloak_url=https://YOUR_KEYCLOAK_HOST&realm=YOUR_REALM&redirect_uri=https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html
 ```
 
 ### Step 3: Test the Connection (30 seconds)
@@ -122,7 +122,7 @@ The widget URL includes these parameters:
 | Parameter | Description | Example |
 |-----------|-------------|---------|
 | `client_id` | Your Keycloak public client's Client ID | `YOUR_CLIENT_ID` |
-| `redirect_uri` | Where OAuth redirects after login | `https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html` |
+| `redirect_uri` | Where OAuth redirects after login | `https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html` |
 | `keycloak_url` + `realm` | Which Keycloak realm to authenticate against | `keycloak_url=https://auth.example.com&realm=myrealm` |
 | `preset` | A named alternative to `keycloak_url`+`realm` (only `local` ships by default) | `local` |
 
@@ -169,7 +169,7 @@ This shows a full integration with:
 **Fix**: 
 1. Keycloak matches the redirect URI **including the query string** — since the widget appends
    `?client_id=...` when it falls back to a default client id, the registered URI needs a
-   trailing `*`: e.g. `https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html*`
+   trailing `*`: e.g. `https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html*`
 2. No extra parameters that the registered URI doesn't also cover
 
 ### Popup Blocked
@@ -311,7 +311,7 @@ package.json                   # Dependencies
 ### Using GitHub Pages (Recommended):
 
 - [ ] Get your Keycloak public client's Client ID
-- [ ] Configure redirect URI on the Keycloak client: `https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html*`
+- [ ] Configure redirect URI on the Keycloak client: `https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html*`
 - [ ] Add widget to Zoho CRM with full URL (including parameters)
 - [ ] Open widget and see "Not Connected" status (means URL params loaded correctly)
 - [ ] Click "Connect to SideDrawer"
@@ -355,7 +355,7 @@ The **correct and recommended** approach for production deployments:
 
 **GitHub Pages with URL Parameters:**
 ```
-https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&keycloak_url=https://YOUR_KEYCLOAK_HOST&realm=YOUR_REALM&redirect_uri=https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html
+https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&keycloak_url=https://YOUR_KEYCLOAK_HOST&realm=YOUR_REALM&redirect_uri=https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html
 ```
 
 ### Why This Approach?
@@ -384,3 +384,11 @@ https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html?client_id=YOUR_
 
 **Happy coding! 🚀**
 
+## Allowed Keycloak servers
+
+For security the widget only talks to the Keycloak servers it knows about:
+`https://keycloak.sidedrawer.com` and `https://admin-kc-sbx.sidedrawersbx.com`
+(plus `https://localhost:8443` when the widget itself runs on localhost). Any realm on those
+servers works. A `keycloak_url` pointing anywhere else is refused. To add a server, update
+`TRUSTED_KEYCLOAK_ORIGINS` in `app/widget.js` and `connect-src` in the Content-Security-Policy
+in `app/widget.html`.

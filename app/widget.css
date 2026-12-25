@@ -1282,3 +1282,8 @@ body {
   font-size: 14px;
 }
 
+
+.btn-danger {
+  background: #dc3545;
+  margin-left: 10px;
+}

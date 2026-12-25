@@ -44,7 +44,7 @@ the token POST itself fails). The first time you use it, accept the certificate 
   if you copy this file and drop the `*`.
 - **`webOrigins` lists the browser origins (`https://127.0.0.1:5011`, `https://localhost:5011`)
   — no path, no trailing slash.** Keycloak only emits CORS headers on the token/logout/revoke
-  endpoints for origins listed here. `https://sidedrawer.github.io/SideDrawer-keycloak/` (with a
+  endpoints for origins listed here. `https://sidedrawer.github.io/sd-zoho-widget-keycloak/` (with a
   path) will never match; `https://sidedrawer.github.io` will.
 - **`attributes."pkce.code.challenge.method": "S256"`** makes PKCE *required*, not just
   accepted — without it a downgrade to `plain`/no challenge is silently possible.

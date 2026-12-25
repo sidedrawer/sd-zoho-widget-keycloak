@@ -5,7 +5,7 @@
   "registrationAllowed": false,
 
   "accessTokenLifespan": 1800,
-  "revokeRefreshToken": false,
+  "revokeRefreshToken": true,
   "refreshTokenMaxReuse": 0,
   "ssoSessionIdleTimeout": 1800,
   "ssoSessionMaxLifespan": 36000,
@@ -28,7 +28,7 @@
       "redirectUris": [
         "https://127.0.0.1:5011/app/widget.html*",
         "https://localhost:5011/app/widget.html*",
-        "https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html*"
+        "https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html*"
       ],
       "webOrigins": [
         "https://127.0.0.1:5011",

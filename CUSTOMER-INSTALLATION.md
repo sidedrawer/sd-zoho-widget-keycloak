@@ -22,7 +22,7 @@
    - **Direct access grants** / **Service accounts roles**: OFF
 
 4. On the **Login settings** step:
-   - **Valid redirect URIs**: `https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html*`
+   - **Valid redirect URIs**: `https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html*`
      — the trailing `*` is required (the widget appends `?client_id=...` to its own redirect
      URI, and Keycloak matches the full URI including the query string)
    - **Web origins**: `https://sidedrawer.github.io` (origin only — no path, no trailing slash)
@@ -50,7 +50,7 @@
    - **URL**: Build your URL using this template:
 
 ```
-https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&keycloak_url=https://YOUR_KEYCLOAK_HOST&realm=YOUR_REALM&redirect_uri=https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html
+https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html?client_id=YOUR_CLIENT_ID&keycloak_url=https://YOUR_KEYCLOAK_HOST&realm=YOUR_REALM&redirect_uri=https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html
 ```
 
 Replace `YOUR_CLIENT_ID`, `YOUR_KEYCLOAK_HOST` and `YOUR_REALM` with the values from step 1.
@@ -126,7 +126,7 @@ For externally-hosted widgets (like this one on GitHub Pages), URL parameters ar
 
 **Solution**:
 1. The registered redirect URI must end in a trailing `*`:
-   `https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html*` — Keycloak matches the
+   `https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html*` — Keycloak matches the
    full URI *including* the query string, and the widget appends `?client_id=...` whenever it
    falls back to a default client id
 2. Case-sensitive match on everything before the `*`
@@ -203,7 +203,7 @@ This widget uses PKCE (Proof Key for Code Exchange), which is a public-client OA
 ### Can I use the same OAuth app for multiple Zoho organizations?
 
 **Yes!** Unlike some integrations, this widget uses the same redirect URI for all installations:
-- `https://sidedrawer.github.io/SideDrawer-keycloak/app/widget.html`
+- `https://sidedrawer.github.io/sd-zoho-widget-keycloak/app/widget.html`
 
 This means:
 - ✅ **You can use the same Keycloak client** for multiple Zoho CRM organizations
@@ -223,3 +223,11 @@ This means:
 - Better isolation, easier to revoke access for specific customers
 - Recommended for white-label or multi-tenant SaaS
 
+## Allowed Keycloak servers
+
+For security the widget only talks to the Keycloak servers it knows about:
+`https://keycloak.sidedrawer.com` and `https://admin-kc-sbx.sidedrawersbx.com`
+(plus `https://localhost:8443` when the widget itself runs on localhost). Any realm on those
+servers works. A `keycloak_url` pointing anywhere else is refused. To add a server, update
+`TRUSTED_KEYCLOAK_ORIGINS` in `app/widget.js` and `connect-src` in the Content-Security-Policy
+in `app/widget.html`.
