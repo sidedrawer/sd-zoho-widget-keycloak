@@ -741,7 +741,7 @@ class TenantCreationWizard {
 
         <div class="wizard-footer">
           ${this.state.currentStep > 0 ? html`<button class="btn" data-action="tenantWizard.previousStep">${this.getDictionaryValue('globalparams_back') || 'Back'}</button>` : html`<div></div>`}
-          <button class="btn btn-success" data-action="tenantWizard.nextStep" ${this.state.loading ? 'disabled' : ''} id="wizard-next-button">
+          <button class="btn btn-success" ${this.state.loading ? 'disabled' : ''} id="wizard-next-button">
             ${this.state.currentStep === 2 
               ? (this.getDictionaryValue('tenantsetuppayment_primarybutton') || 'Create Account')
               : (this.getDictionaryValue('globalparams_next') || 'Next')}

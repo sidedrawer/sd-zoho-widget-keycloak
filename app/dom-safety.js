@@ -54,7 +54,7 @@
   const ACTIONS = new Set([
     'auth.startOAuthFlow', 'auth.disconnect', 'auth.testConnection', 'auth.checkConnection',
     'auth.showTenantCreationFlow', 'auth.copyToken',
-    'tenantWizard.previousStep', 'tenantWizard.nextStep', 'tenantWizard.selectPaymentMethod',
+    'tenantWizard.previousStep', 'tenantWizard.selectPaymentMethod',
     'tenantWizard.showBillingAddressDialog', 'tenantWizard.closeBillingAddressModal',
     'tenantWizard.saveBillingAddress', 'tenantWizard.closeCurrencyModal',
     'tenantWizard.selectCurrencyFromModal',
